@@ -1,0 +1,422 @@
+.center-page {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  min-height: 200vh; /* Increased for scrolling */
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 50rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.languages-section {
+  width: 100%;
+  position: relative;
+  min-height: 100vh;
+}
+
+.languages-container {
+  position: relative;
+  margin-left: 24%;
+  width: max-content;
+  max-width: 50vw;
+}
+.languages-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.language-item {
+  font-family: "Train One", system-ui;
+  font-size: 3rem;
+  color: #ffffff;
+  padding: 1rem 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+  text-align: center;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+}
+
+.bracket-container {
+  position: absolute;
+  top: -10px; 
+  width: 40vw;
+  height: calc(100% + 20px);
+  pointer-events: none;
+  z-index: 10;
+  transform: none !important;
+}
+
+.flip-el_svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: #ffffff;
+}
+
+.flip-el_svg.is-top {
+  top: 0;
+}
+
+.flip-el_svg.is-bot {
+  bottom: 0;
+}
+
+.square-container {
+  position: absolute;
+  left: 5%;
+  top: 1rem;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 10;
+  transform: none !important;
+}
+
+.white-square {
+  width: 100%;
+  height: 100%;
+  background-color: #111111;
+  border: 2px solid #111111;
+}
+
+
+
+.work-container {
+  position: absolute;
+  right: 5%;
+  top: 1rem; 
+  width: 38%;
+  display: flex;
+  flex-direction: column; /* Change to column */
+  align-items: flex-start; /* Align items to left */
+  justify-content: flex-start; /* Start from top */
+  z-index: 5;
+}
+
+.work-container .box {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  margin-left: 15%;
+}
+
+.work-container .box::before {
+  content:' ';
+  position: absolute;
+  top: 0;
+  left: 80px;
+  width: 50%;
+  height: 100%;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 8px;
+  transform: skewX(15deg);
+  transition: 0.5s;
+}
+
+.work-container .box::after {
+  content:'';
+  position: absolute;
+  top: 0;
+  left: 80px;
+  width: 50%;
+  height: 100%;
+  background: #fff;
+  border-radius: 8px;
+  transform: skewX(15deg);
+  transition: 0.5s;
+  filter: blur(30px);
+}
+
+.work-container .box.auto-hover:before,
+.work-container .box.auto-hover:after {
+  transform: skewX(0deg);
+  left: 20px;
+  width: calc(100% - 90px);
+}
+
+.work-container .box:before,
+.work-container .box:after {
+  background: linear-gradient(315deg, #bd2a8f, #49ffc1);
+}
+
+.work-container .box span {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.work-container .box span::before {
+  content:'';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: 0.1s;  
+  animation: animate 2s ease-in-out infinite;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.work-container .box.auto-hover span::before {
+  top: -50px;
+  left: 50px;
+  width: 120px;
+  height: 120px;
+  opacity: 1;
+}
+/*
+.work-container .box span::after {
+  content:'';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: 0.5s;
+  animation: animate 2s ease-in-out infinite;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  animation-delay: -1s;
+}
+
+.work-container .box:hover span:after {
+  bottom: -50px;
+  right: 50px;
+  width: 120px;
+  height: 120px;
+  opacity: 1;
+}
+*/
+
+@keyframes animate {
+  0%, 100% {
+    transform: translateY(10px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.work-container .box span .company-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  position: absolute;
+  opacity: 0;
+  transition: 0.1s;  
+  animation: animate 2s ease-in-out infinite;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.work-container .box.auto-hover span .company-logo {
+  top: -50px;
+  left: 50px;
+  width: 120px;
+  height: 120px;
+  opacity: 1;
+}
+
+.role-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.description {
+  font-size: 0.95em;
+  line-height: 1.5em;
+}
+
+.description p {
+  margin-bottom: 12px;
+  font-size: 0.95em;
+}
+
+.work-container .box .content {
+  position: relative;
+  left: 0;
+  padding: 90px 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  z-index: 1;
+  transition: 0.5s;
+  color: #fff;
+}
+
+.work-container .box.auto-hover .content {
+  left: -25px;
+  padding: 120px 30px;
+}
+
+.work-container .box .content h2 {
+  font-size: 2em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.work-container .box .content p {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  line-height: 1.4em;
+}
+
+/* Second Box Styles */
+.work-container .box-2 {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin-top: 50px; /* Space between boxes */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: 0.5s;
+  margin-left: 15%;
+  margin-top: 500px;
+}
+
+.work-container .box-2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  transform: rotate(-5deg);
+  transition: 0.5s;
+  filter: blur(15px);
+  opacity: 0.7;
+}
+
+.work-container .box-2::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  transform: rotate(5deg);
+  transition: 0.5s;
+  opacity: 0.5;
+}
+
+.work-container .box-2 .hexagon-shape {
+  position: absolute;
+  top: -30px;
+  width: 80px;
+  height: 46px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  z-index: 3;
+  transition: 0.5s;
+  animation: float 3s ease-in-out infinite;
+}
+
+.work-container .box-2 .content-2 {
+  position: relative;
+  z-index: 2;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  transition: 0.5s;
+  width: 100%;
+}
+
+.work-container .box-2 .content-2 h3 {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.work-container .box-2 .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.work-container .box-2 .skills-list span {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.work-container .box-2 .content-2 p {
+  font-size: 1em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Auto-hover effects for second box */
+.work-container .box-2.auto-hover::before {
+  transform: rotate(3deg) scale(1.05);
+  opacity: 0.9;
+}
+
+.work-container .box-2.auto-hover::after {
+  transform: rotate(-3deg) scale(1.05);
+  opacity: 0.7;
+}
+
+.work-container .box-2.auto-hover .hexagon-shape {
+  transform: scale(1.2) translateY(-10px);
+}
+
+.work-container .box-2.auto-hover .content-2 {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

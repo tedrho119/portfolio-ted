@@ -1,0 +1,414 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  color: white;
+}
+
+#root {
+  text-align: center;
+}
+
+.hero-container {
+  position: relative;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #0A0A0A 0%, #000000 80%);
+  color: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10vw;
+  overflow: hidden;
+}
+
+.content-wrapper {
+  position: relative; 
+  width: 42vw;
+  height: 30vh;
+  padding-bottom: 1vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex;
+}
+
+.intro-text {
+  font-family: "Oxanium", cursive;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  text-align: left;
+  margin-bottom: 2vh;
+}
+
+.title-stack {
+  position: relative;
+  text-align: left;
+  margin-left: 2vw;  
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title-stack .h1 {
+  font-family: "BBH Sans Hegarty", sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  margin: 0;
+  line-height: 1.1;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+  font-weight: normal !important;
+  color: #f3f3f3 !important;
+}
+
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+}
+
+.fullstack-container {
+  position: relative;
+  height: clamp(3rem, 8vw, 6.5rem);
+}
+
+.fullstack-container.visible {
+  animation: fadeOut 0.8s ease 1.5s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.job-titles-container {
+  position: relative;
+  width: 100%;
+  margin-top: 1rem;
+  opacity: 0;
+  animation: fadeInContainer 0.5s ease 4.2s forwards;
+}
+
+@keyframes fadeInContainer {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.job-line {
+  position: relative;
+  height: clamp(3rem, 8vw, 6.5rem);
+  overflow: hidden;
+}
+
+
+
+.developer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-family: "BBH Sans Hegarty", sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1.1;
+  text-align: left;
+  pointer-events: none;
+  color: #f3f3f3;
+
+  background: linear-gradient(90deg, #f3f3f3 50%, var(--ampersand-color) 50%);
+  background-size: 200% 100% ;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  --ampersand-color: #fad089;
+  
+  transform: translateY(103px);
+  animation: 
+    overlaySlideUp 0.8s ease 4.157s forwards,
+    ampersandColor1 2.5s 4.45s forwards,
+    ampersandColor2 14s 7s infinite;
+  
+}
+
+@keyframes overlaySlideUp {
+  0% {
+    transform: translateY(103px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.ampersand {
+  font-family: "BBH Sans Hegarty", sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1.1;
+  position: absolute;
+  bottom: -100%;
+
+  background: linear-gradient(90deg, #f3f3f3 50%, var(--ampersand-color) 50%);
+  background-size: 200% 100% ;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  --ampersand-color: #fad089;
+  
+  /* Combine BOTH animations */
+  animation: 
+    slideUpIn 0.8s ease 2s forwards,
+    ampersandColor1 2.5s 4.5s forwards,
+    ampersandColor2 14s 7.1s infinite;
+}
+
+@keyframes ampersandColor1 {
+  0% { background-position: 0% 0;}
+  38.45% { background-position:  -100% 0; }
+  64.9% { background-position:  0% 0;}
+  100% { background-position: 0% 0; }
+}
+
+@keyframes ampersandColor2 {
+  0% { background-position: 0% 0; --ampersand-color: #ff9c5b; }
+  1.26% { background-position: 0% 0; --ampersand-color: #ff9c5b; }
+  7.51% { background-position: -100% 0; --ampersand-color: #ff9c5b; }
+  13.12% { background-position: 0% 0; --ampersand-color: #ff9c5b; }
+  
+  21.28% { background-position: 0% 0; --ampersand-color: #f5634a; }
+  27.53% { background-position: -100% 0; --ampersand-color: #f5634a; }
+  33.14% { background-position: 0% 0; --ampersand-color: #f5634a; }
+  
+  41.3% { background-position: 0% 0; --ampersand-color: #27ade4; }
+  47.55% { background-position: -100% 0; --ampersand-color: #27ade4; }
+  53.16% { background-position: 0% 0; --ampersand-color: #27ade4; }
+  
+  61.32% { background-position: 0% 0; --ampersand-color: #60b99a; }
+  67.57% { background-position: -100% 0; --ampersand-color: #60b99a; }
+  73.18% { background-position: 0% 0; --ampersand-color: #60b99a; }
+
+  81.34% { background-position: 0% 0; --ampersand-color: #fad089; }
+  87.59% { background-position: -100% 0; --ampersand-color: #fad089; }
+  93.2%, 100% { background-position: 0% 0; --ampersand-color: #fad089; }
+}
+
+.job-title-carousel {
+  position: relative;
+  height: 100%;
+}
+
+.job-title {
+  /* Your existing styles stay exactly the same */
+  font-family: "BBH Sans Hegarty", sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1.1;
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  animation-duration: 13.32s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease;
+  color: #f3f3f3;
+
+  background: linear-gradient(90deg,#f3f3f3 50%, var(--job-color) 50%);
+  background-size: 200% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.job-title.active {animation: slideUpIn 0.8s ease 2.5s forwards;}
+
+@keyframes slideUpIn {
+  0% {bottom: -100%; opacity: 0;}
+  100% {bottom: 0; opacity: 1;}
+}
+
+
+.job-title:nth-child(1) {
+  animation: firstDesigner 4.5s forwards;
+  animation-delay: 2.5s;
+  --job-color: #fad089; 
+}
+
+@keyframes firstDesigner {
+  0% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  13.1% { bottom: 0; opacity: 1;} 
+  50% { background-position:  0% 0; }
+  63.45% { background-position:  -100% 0; }
+  86.9% { bottom: 0; opacity: 1; background-position:  0% 0;}
+  100% { bottom: 100%; opacity: 0;  }
+}
+
+.job-title:nth-child(2) { animation: engineerLoop 14s infinite; animation-delay: 6.5s; --job-color: #ff9c5b; }
+.job-title:nth-child(3) { animation: creatorLoop 14s infinite; animation-delay: 6.5s; --job-color: #f5634a; }
+.job-title:nth-child(4) { animation: innovatorLoop 14s infinite; animation-delay: 6.5s; --job-color: #27ade4; }
+.job-title:nth-child(5) { animation: solverLoop 14s infinite; animation-delay: 6.5s; --job-color: #60b99a; }
+.job-title:nth-child(6) { animation: designerLoop 14s infinite; animation-delay: 7.2s; --job-color: #fad089; }
+@keyframes engineerLoop {
+  0% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  5% { bottom: 0; opacity: 1; }
+  6.26% { background-position: 0% 0; }
+  12.51% { background-position: -90% 0; }
+  17.12% { background-position: 0% 0; }
+  20.02% { bottom: 0; opacity: 1; background-position: 0% 0; }
+  25.02% { bottom: 100%; opacity: 0; }
+  100% { bottom: -100%; opacity: 0; }
+}
+
+@keyframes creatorLoop {
+  0%, 20.02% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  25.02% { bottom: 0; opacity: 1; }
+  26.28% { background-position: 0% 0; } 
+  32.53% { background-position: -90% 0; }
+  37.14% { background-position: 0% 0; }
+  40.04% { bottom: 0; opacity: 1; background-position: 0% 0; }
+  45.04% { bottom: 100%; opacity: 0; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+@keyframes innovatorLoop {
+  0%, 40.04% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  45.04% { bottom: 0; opacity: 1; }
+  46.3% { background-position: 0% 0; }
+  52.55% { background-position: -100% 0; }
+  57.16% { background-position: 0% 0; }
+  60.06% { bottom: 0; opacity: 1; background-position: 0% 0; }
+  65.06% { bottom: 100%; opacity: 0; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+@keyframes solverLoop {
+  0%, 60.06% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  65.06% { bottom: 0; opacity: 1; }
+  66.32% { background-position: 0% 0; }
+  72.57% { background-position: -85% 0; }
+  77.18% { background-position: 0% 0; }
+  80.08% { bottom: 0; opacity: 1; background-position: 0% 0; }
+  85.08% { bottom: 100%; opacity: 0; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+@keyframes designerLoop {
+  0%, 74.98% { bottom: -100%; opacity: 0; background-position: 0% 0; }
+  79.98% { bottom: 0; opacity: 1; }
+  81.24% { background-position: 0% 0; }
+  87.49% { background-position: -95% 0; }
+  92.1% { background-position: 0% 0; }
+  95% { bottom: 0; opacity: 1; background-position: 0% 0; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+/* Circular Text Follower Styles */
+.circular-text-follower {
+  transition: transform 0.1s ease-out;
+}
+
+.interactive-cursor-text .circular-text {
+  width: 120px !important; /* Smaller for cursor */
+  height: 120px !important;
+  font-size: 12px !important;
+  opacity: 0.9;
+  animation: fadeInScale 0.3s ease-out;
+}
+
+.interactive-cursor-text .circular-text span {
+  font-size: 12px !important;
+  color: #fad089 !important; /* Match your ampersand color */
+  font-weight: 700 !important;
+}
+
+/* Smooth entrance animation */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+.interactive-cursor-text .circular-text {
+  filter: drop-shadow(0 0 8px rgba(250, 208, 137, 0.3));
+}
+
+body.hide-cursor {
+  cursor: none !important;
+}
+
+.cloud-layer {
+    position: absolute;
+    pointer-events: none;
+    z-index: 100; 
+}
+
+.cloud-layer img {
+    max-width: none;
+    width: 1500px;
+    height: 1023px;
+    filter: blur(64px);
+    opacity: 0.3;
+}
+
+.cloud-layer-1 {
+    top: 0;
+    left: 0;
+    transform: rotate(180deg) translateX(50%) translateY(-15%) scaleX(-1);
+}
+
+.cloud-layer-2 {
+    top: 0;
+    right: 0;
+    transform: translateY(-60%) translateX(25%);
+}
+
+.cloud-layer-3 {
+    bottom: 0; 
+    left: 0%;
+    transform: translateX(20%) translateY(55%);
+}
+
+@keyframes scroll-down {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateX(8px) translateY(8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 1.5s infinite ease-in-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scroll-down-text{
+  font-family: "Oxanium", cursive;
+}
